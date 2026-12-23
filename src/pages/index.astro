@@ -9,15 +9,11 @@ const demo = projects.find(item => item.id === 'hgpa-od')?.data.demo;
 const posts = await getPosts();
 const number = (i: number) => String(i+1).padStart(2, '0');
 ---
-<Base title={profile.headline} description={profile.introduction}>
+<Base title={profile.headline} description={profile.description}>
   <div class="shell home">
     <header class="intro">
       <h1>{profile.headline.split(/(?<=、)/).map(part => <span>{part}</span>)}</h1>
-      <p>{profile.introduction}</p>
-      <div class="motto">
-        <strong lang="en">{profile.motto}</strong>
-        <span>{profile.translation}</span>
-      </div>
+      <p class="motto" lang="en">{profile.motto}</p>
     </header>
 
     {projects.length > 0 && <section id="research" aria-labelledby="works-title">
