@@ -12,8 +12,12 @@ const number = (i: number) => String(i+1).padStart(2, '0');
 <Base title={profile.headline} description={profile.introduction}>
   <div class="shell home">
     <header class="intro">
-      <h1>{profile.headline}<span aria-hidden="true">.</span></h1>
+      <h1>{profile.headline.split(/(?<=、)/).map(part => <span>{part}</span>)}</h1>
       <p>{profile.introduction}</p>
+      <div class="motto">
+        <strong lang="en">{profile.motto}</strong>
+        <span>{profile.translation}</span>
+      </div>
     </header>
 
     {projects.length > 0 && <section id="research" aria-labelledby="works-title">
@@ -37,7 +41,7 @@ const number = (i: number) => String(i+1).padStart(2, '0');
             </div>
             <div class="details">
               <p>{data.brief ?? data.summary}</p>
-              {thesis && <p class="scope">毕业设计已完成，论文未发表。仅公开可视化，示例数据为虚构。</p>}
+              {thesis && <p class="scope">本科毕业设计 · 未发表 · 含论文摘要与模型框架图</p>}
               <ul class="stack">{data.tags.map(tag=><li>{tag}</li>)}</ul>
             </div>
             <div class="links">
@@ -68,7 +72,8 @@ const number = (i: number) => String(i+1).padStart(2, '0');
     <section class="block about" id="about">
       <h2>关于我</h2>
       <div>
-        <p>{profile.about}</p><p>{profile.focus}</p>
+        {profile.about.map(paragraph => <p>{paragraph}</p>)}
+        <ul class="stack interests" aria-label="个人技术标签">{profile.tags.map(tag => <li>{tag}</li>)}</ul>
         <div class="contacts">
           <a href={profile.github}>GitHub <Icon name="out" size={16} /></a>
           {profile.email && <a href={'mailto:'+profile.email}>电子邮件 <Icon name="out" size={16}/></a>}

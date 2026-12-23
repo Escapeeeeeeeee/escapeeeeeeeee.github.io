@@ -20,9 +20,12 @@ const { Content, headings } = await render(entry);
   shareImage={project.cover}>
   <Article title={project.title} summary={project.summary} tags={project.tags} headings={headings}
     cover={project.cover} backHref="/#research" backLabel="返回研究与项目">
+    <Fragment slot="subtitle">
+      {project.fullName && <div lang="en" style="color:var(--muted);margin:-5px 0 18px;font-weight:500">{project.shortTitle} · {project.fullName}</div>}
+    </Fragment>
     <Fragment slot="meta">
       <strong>{project.shortTitle}</strong>
-      <span>{thesis ? '本科毕业设计 · ' : project.category && project.category + ' · '}{statuses[project.status]}{thesis && ' · 未发表'}</span>
+      <span>{thesis ? '独立研究 · 本科毕业设计 · ' : '独立开发 · '}{statuses[project.status]}{thesis && ' · 未发表'}</span>
     </Fragment>
     <Fragment slot="actions">
       {project.demo && <a href={project.demo}>打开交互演示 <span aria-hidden="true">↗</span></a>}

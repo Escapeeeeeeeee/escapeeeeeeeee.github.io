@@ -16,6 +16,7 @@ const sections = headings.filter(({ depth }) => depth === 2);
   <div class="lead">
     <div class="meta"><slot name="meta" /></div>
     <h1>{title}</h1>
+    <slot name="subtitle" />
     <p>{summary}</p>
     {Astro.slots.has('actions') && <div class="actions"><slot name="actions" /></div>}
     {cover && <img src={cover} alt={`${title}封面`} />}
@@ -65,6 +66,14 @@ const sections = headings.filter(({ depth }) => depth === 2);
   .prose :global(li) { padding-left: .25em; margin-block: .8em; }
   .prose :global(a) { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .24em; }
   .prose :global(img) { max-width: 100%; height: auto; }
+  .prose :global(figure) { margin:1.8em 0; }
+  .prose :global(figure img) { display:block; width:100%; margin:auto; background:white; padding:clamp(2px,1vw,10px); border:1px solid var(--line); cursor:zoom-in; }
+  .prose :global(figcaption) { margin-top:.75em; text-align:center; color:var(--muted); font-size:.88em; line-height:1.6 }
+  .prose :global(table) { border-collapse:collapse; line-height:1.65 }
+  .prose :global(th),.prose :global(td) { padding:12px 14px 12px 0; text-align:left; border-bottom:1px solid var(--line); vertical-align:top }
+  .prose :global(th) { min-width:5.5em; border-bottom-color:var(--ink) }
+  .prose :global(details) { margin:1em 0; border-block:1px solid var(--line); padding:14px 0 }
+  .prose :global(summary) { color:var(--accent); cursor:pointer; font-weight:600 }
   .prose :global(.example figure) { margin:32px auto 0; }
   .prose :global(:is(pre,table)) { display: block; max-width: 100%; overflow-x: auto; font-size: .9em; }
   .prose :global(pre) { padding: 1.2em; border-radius: 8px; }

@@ -1,17 +1,17 @@
-# Escapeeeeeeeee · 机器学习与软件工程
+# Escapeeeeeeeee · AI 应用、智能体与机器学习
 
-[个人技术作品集](https://escapeeeeeeeee.github.io/)，使用 Astro、TypeScript 和 Markdown 生成静态页面。项目涵盖专利检索、图学习、中文自然语言处理和多客户端网络通信。
+[个人技术作品集](https://escapeeeeeeeee.github.io/)，使用 Astro、TypeScript 和 Markdown 生成静态页面。我独立完成的四个项目涵盖专利检索、图学习、中文自然语言处理和多客户端网络通信。
 
 ## 浏览项目
 
 | 作品 | 核心内容 | 公开材料 |
 | --- | --- | --- |
-| [PatentMind 专利检索与智能分析 Agent](https://escapeeeeeeeee.github.io/projects/patentmind-agent/) | 本地全文检索、工具调用、权利要求比对与证据核验 | [源码与运行说明](https://github.com/Escapeeeeeeeee/patentmind-agent) |
-| [HGPA-OD 电影口碑预测](https://escapeeeeeeeee.github.io/projects/hgpa-od/) | 观点动力学、异质图消息传递与路径注意力 | [可视化](https://escapeeeeeeeee.github.io/hgpa-od/) · [展示仓库](https://github.com/Escapeeeeeeeee/hgpa-od) |
-| [中文谣言识别](https://escapeeeeeeeee.github.io/projects/bert-lstm-rumor-detection/) | 标签审计、BERT、BiLSTM 与分类评估 | [源码与离线测试](https://github.com/Escapeeeeeeeee/bert-lstm-rumor-detection) |
-| [多客户端局域网聊天](https://escapeeeeeeeee.github.io/projects/encrypted-lan-chat/) | Java 21、Swing、虚拟线程与 TCP 会话管理 | [源码与运行说明](https://github.com/Escapeeeeeeeee/encrypted-lan-chat) |
+| [PatentMind 专利检索与智能分析 Agent](https://escapeeeeeeeee.github.io/projects/patentmind-agent/) | Agent 任务路由、工具调用、权利要求比对与引文核验 | [源码与运行说明](https://github.com/Escapeeeeeeeee/patentmind-agent) |
+| [HGPA-OD 电影口碑预测](https://escapeeeeeeeee.github.io/projects/hgpa-od/) | 观点动力学、异质图消息传递与路径注意力，五折交叉验证中 MAE 较最优基准降低 28.69% | [可视化](https://escapeeeeeeeee.github.io/hgpa-od/) · [展示仓库](https://github.com/Escapeeeeeeeee/hgpa-od) |
+| [中文谣言识别](https://escapeeeeeeeee.github.io/projects/bert-lstm-rumor-detection/) | BERT、BiLSTM 与注意力池化，复核原始混淆矩阵及跨集合重复文本 | [源码与离线测试](https://github.com/Escapeeeeeeeee/bert-lstm-rumor-detection) |
+| [局域网加密通信系统](https://escapeeeeeeeee.github.io/projects/encrypted-lan-chat/) | RSA / ECIES 非对称加密、SHA-256 完整性校验、DSA 签名与 TCP 广播 | [源码与运行说明](https://github.com/Escapeeeeeeeee/encrypted-lan-chat) |
 
-HGPA-OD 是已基于真实数据完成的本科毕业设计。因论文尚未发表，目前仅公开可视化，示例数据均为虚构。论文、研究源码、数据、权重和实验结果未上传。
+HGPA-OD 是我基于真实跨平台数据完成的本科毕业设计。论文尚未发表，目前公开摘要、模型架构图和交互演示。研究指标来自论文摘要，演示使用虚构算例。论文全文、研究源码、原始数据和模型权重暂不公开。
 
 ## 本地开发
 

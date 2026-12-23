@@ -21,6 +21,7 @@ const projects = defineCollection({
   schema: z.object({
     ...common,
     shortTitle: text,
+    fullName: text.optional(),
     category: text.optional(),
     summary: text,
     brief: text.optional(),
