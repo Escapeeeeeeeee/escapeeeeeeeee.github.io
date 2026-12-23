@@ -1,11 +1,12 @@
 # Escapeeeeeeeee · 机器学习与软件工程
 
-[个人技术作品集](https://escapeeeeeeeee.github.io/)，使用 Astro、TypeScript 和 Markdown 生成静态页面。项目涵盖图学习、中文自然语言处理和多客户端网络通信。
+[个人技术作品集](https://escapeeeeeeeee.github.io/)，使用 Astro、TypeScript 和 Markdown 生成静态页面。项目涵盖专利检索、图学习、中文自然语言处理和多客户端网络通信。
 
 ## 浏览项目
 
 | 作品 | 核心内容 | 公开材料 |
 | --- | --- | --- |
+| [PatentMind 专利检索与智能分析 Agent](https://escapeeeeeeeee.github.io/projects/patentmind-agent/) | 本地全文检索、工具调用、权利要求比对与证据核验 | [源码与运行说明](https://github.com/Escapeeeeeeeee/patentmind-agent) |
 | [HGPA-OD 电影口碑预测](https://escapeeeeeeeee.github.io/projects/hgpa-od/) | 观点动力学、异质图消息传递与路径注意力 | [可视化](https://escapeeeeeeeee.github.io/hgpa-od/) · [展示仓库](https://github.com/Escapeeeeeeeee/hgpa-od) |
 | [中文谣言识别](https://escapeeeeeeeee.github.io/projects/bert-lstm-rumor-detection/) | 标签审计、BERT、BiLSTM 与分类评估 | [源码与离线测试](https://github.com/Escapeeeeeeeee/bert-lstm-rumor-detection) |
 | [多客户端局域网聊天](https://escapeeeeeeeee.github.io/projects/encrypted-lan-chat/) | Java 21、Swing、虚拟线程与 TCP 会话管理 | [源码与运行说明](https://github.com/Escapeeeeeeeee/encrypted-lan-chat) |
@@ -36,8 +37,8 @@ npm.cmd run dev
 | 列表与排序 | `src/lib/content.ts` |
 | 首页、项目详情、笔记路由 | `src/pages/` |
 | 通用导航、主题与分享信息 | `src/layouts/Base.astro` |
-| 首屏有界信任示例 | `src/components/Trust.astro` |
-| 工程项目和内联 SVG 示意图 | `src/components/ProjectPair.astro` |
+| 研究详情页的有界信任示例 | `src/components/Trust.astro` |
+| 纯色首页与可切换摘要的列表 | `src/pages/index.astro` |
 | 阅读布局、目录 | `src/components/Article.astro` |
 | 颜色、字体、响应式规则 | `src/styles/global.css` |
 | 图片和图标 | `public/` |

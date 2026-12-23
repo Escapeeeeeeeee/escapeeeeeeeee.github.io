@@ -1,11 +1,13 @@
 ---
 title: 跨平台电影口碑预测
 shortTitle: HGPA-OD
+brief: 将豆瓣评价和微博讨论建成异质图，预测电影评分，分析不同传播路径的作用。
 summary: 将豆瓣上的观众评价、影评人互动与微博舆论建成异质图，预测电影评分，并分析模型给不同传播路径分配了多少权重。
 tags: [观点动力学, 异质图神经网络, 路径注意力]
 status: completed
 published: true
 featured: true
+order: 2
 demo: /hgpa-od/
 code: https://github.com/Escapeeeeeeeee/hgpa-od
 ---

@@ -1,6 +1,7 @@
 ---
 title: 中文社交文本谣言识别
 shortTitle: BERT + BiLSTM
+brief: 用 BERT 和双向 LSTM 对中文社交文本分类，检查标签来源和重复样本对评估的影响。
 summary: 用中文 BERT 和双向 LSTM 分析社交文本，结合注意力机制完成二分类。实验从标签来源入手，控制重复样本对评估的影响。
 tags: [PyTorch, BERT, BiLSTM, Attention]
 category: 自然语言处理

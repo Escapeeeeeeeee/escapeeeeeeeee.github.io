@@ -1,67 +1,62 @@
 ---
 import Base from '../layouts/Base.astro';
-import { profile, experiments, statuses } from '../data/profile';
+import { profile, experiments } from '../data/profile';
 import { getProjects, getPosts } from '../lib/content';
 import Icon from '../components/Icon.astro';
-import Trust from '../components/Trust.astro';
-import ProjectPair from '../components/ProjectPair.astro';
+
 const projects = await getProjects();
-const thesis = projects.find(item=>item.id==='hgpa-od');
-const more = projects.filter(item=>item.id!=='hgpa-od');
+const demo = projects.find(item => item.id === 'hgpa-od')?.data.demo;
 const posts = await getPosts();
+const number = (i: number) => String(i+1).padStart(2, '0');
 ---
-<Base title={profile.headline} description={profile.introduction} shareImage={thesis ? '/images/reel.webp' : undefined}>
-  <div class="shell">
-    <div class="intro">
-      <div class="intro-copy">
-        <div class="eyeline"><i></i>研究与工程作品集</div>
-        <h1>{profile.headline}<span>。</span></h1>
-        <p>{profile.introduction}</p>
-      </div>
-      {thesis?.data.demo && <Trust demo={thesis.data.demo} />}
-    </div>
-    {projects.length>0 && <section id="research" aria-label="研究与项目">
-      {thesis && <div class="feature">
-        <a class="poster" href={'/projects/'+thesis.id+'/'} aria-label="阅读 HGPA-OD 项目说明">
-          <svg viewBox="0 0 580 354" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs><pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" fill="#832916" r=".95" />
-            </pattern></defs>
-            <circle cx="304" cy="179" r="164" fill="url(#dots)" opacity=".68"/>
-            <g fill="none" stroke="#ffe9bd" stroke-width="1">
-              <circle cx="293" cy="180" r="127"/><circle cx="293" cy="180" r="138" stroke-dasharray="2 6"/>
-              <path d="M14 310 565 53M14 46 566 304M0 180H580" opacity=".55"/>
-            </g>
-            <g fill="#fff0cd"><circle cx="98" cy="85" r="4"/><circle cx="476" cy="95" r="5"/><circle cx="496" cy="271" r="4"/></g>
+<Base title={profile.headline} description={profile.introduction}>
+  <div class="shell home">
+    <header class="intro">
+      <h1>{profile.headline}<span aria-hidden="true">.</span></h1>
+      <p>{profile.introduction}</p>
+    </header>
+
+    {projects.length > 0 && <section id="research" aria-labelledby="works-title">
+      <div class="section-title">
+        <h2 id="works-title">研究与项目</h2>
+        <button class="density" id="density" type="button" hidden aria-pressed="false" aria-controls="works">
+          <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true" stroke="currentColor" stroke-width="1.6">
+            <path d="M1 4h16M1 14h16"/><path class="middle" d="M1 9h16"/>
           </svg>
-          <img src="/images/reel.webp" alt="电影胶片绕过一只放映卷盘" fetchpriority="high" />
-          <span class="poster-top">HGPA-OD</span><span class="poster-index">FIG. 01</span>
-        </a>
-        <div class="feature-text">
-          <div class="eyeline">本科毕业设计 <span>/</span> {statuses[thesis.data.status]} · 论文未发表</div>
-          <h2><a href={'/projects/'+thesis.id+'/'}>{thesis.data.title}</a></h2>
-          <p>{thesis.data.summary}</p>
-          <p class="scope">研究基于真实数据完成。目前仅公开可视化，演算采用虚构示例。</p>
-          <ul class="tags">{thesis.data.tags.map(tag=><li>{tag}</li>)}</ul>
-          <div class="project-links">
-            {thesis.data.demo && <>
-              <a class="primary" href={thesis.data.demo}>打开交互演示 <Icon name="out" size={17}/></a>
-              <a class="secondary" href={thesis.data.demo+'#lab'}>观点实验室 <Icon name="out" size={16}/></a>
-            </>}
-            <a class="plain" href={'/projects/'+thesis.id+'/'}>研究说明 <Icon name="arrow" size={16}/></a>
-          </div>
-        </div>
-      </div>}
-      {more.length>0 && <ProjectPair projects={more} />}
+          <span>精简列表</span>
+        </button>
+      </div>
+      <div id="works" class="work-grid">
+        {projects.map(({id,data},i) => {
+          const thesis = id==='hgpa-od';
+          const path='/projects/'+id+'/';
+          return <article class="work">
+            <div class="project-title">
+              <span class="number" aria-hidden="true">{number(i)}</span>
+              <h3><a href={path}>{data.title}</a></h3>
+            </div>
+            <div class="details">
+              <p>{data.brief ?? data.summary}</p>
+              {thesis && <p class="scope">毕业设计已完成，论文未发表。仅公开可视化，示例数据为虚构。</p>}
+              <ul class="stack">{data.tags.map(tag=><li>{tag}</li>)}</ul>
+            </div>
+            <div class="links">
+              <a href={path} aria-label={data.title+'项目说明'}>{thesis ? '研究说明' : '项目说明'} <Icon name="arrow" size={16}/></a>
+              {data.demo && <a href={data.demo} aria-label={data.title+'交互演示'}>在线演示 <Icon name="out" size={16}/></a>}
+              {!thesis && data.code && <a href={data.code} aria-label={data.title+' GitHub 源码'}>GitHub <Icon name="out" size={16}/></a>}
+            </div>
+          </article>
+        })}
+      </div>
     </section>}
-    {thesis?.data.demo && <section class="block" id="lab">
-      <div class="section-title"><h2>交互实验室</h2><span>HGPA-OD / 教学示例</span></div>
+
+    {demo && <section class="block" id="lab" aria-labelledby="lab-title">
+      <div class="section-title"><h2 id="lab-title">交互实验室</h2><a href={demo}>HGPA-OD <Icon name="out" size={15} /></a></div>
       <div class="lab-list">
-        {experiments.map((exp,i)=>
-          <a class="experiment" href={thesis.data.demo+'#'+exp.id}>
-            <span class="number">{String(i+1).padStart(2,'0')}</span>
+        {experiments.map(exp =>
+          <a class="experiment" href={demo+'#'+exp.id}>
             <h3>{exp.title}</h3><p>{exp.question}</p>
-            <span class="do">{exp.action}</span><Icon name="out" size={20}/>
+            <span>{exp.action} <Icon name="out" size={16}/></span>
           </a>
         )}
       </div>
@@ -71,8 +66,8 @@ const posts = await getPosts();
       {posts.map(({id,data})=><a class="post-link" href={'/blog/'+id+'/'}><time>{data.date.toISOString().slice(0,10)}</time><b>{data.title}</b><Icon name="arrow"/></a>)}
     </section>}
     <section class="block about" id="about">
-      <div><h2>关于我</h2><span class="name">{profile.name}</span></div>
-      <div class="about-text">
+      <h2>关于我</h2>
+      <div>
         <p>{profile.about}</p><p>{profile.focus}</p>
         <div class="contacts">
           <a href={profile.github}>GitHub <Icon name="out" size={16} /></a>
@@ -83,3 +78,20 @@ const posts = await getPosts();
     </section>
   </div>
 </Base>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#density');
+  const list = document.getElementById('works');
+  if (button && list) {
+    const setCompact = (compact: boolean) => {
+      list.classList.toggle('compact', compact);
+      button.setAttribute('aria-pressed', String(compact));
+      button.querySelector('span')!.textContent = compact ? '展开摘要' : '精简列表';
+    };
+    button.hidden = false;
+    try { setCompact(localStorage.getItem('portfolio-compact')==='true'); } catch {}
+    button.addEventListener('click', () => {
+      setCompact(!list.classList.contains('compact'));
+      try { localStorage.setItem('portfolio-compact', String(list.classList.contains('compact'))); } catch {}
+    });
+  }
+</script>

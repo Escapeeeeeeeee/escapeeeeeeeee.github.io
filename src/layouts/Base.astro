@@ -37,11 +37,11 @@ const image = shareImage && new URL(shareImage, Astro.site);
   <a class="skiplink" href="#main">跳至正文</a>
   <header class="shell mast">
     <a class="brand" href="/" aria-label={profile.name + ' · 首页'}>
-      <svg width="42" height="28" viewBox="0 0 42 28" aria-hidden="true"><path fill="var(--orange)" d="M0 26 13 2h8L8 26zm12 0L25 2h8L20 26z"/><circle cx="32" cy="21" r="5" fill="currentColor"/></svg>
+      <svg width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path fill="var(--accent)" d="M0 24 12 2h6L6 24zm10 0L22 2h6L16 24z"/></svg>
       {profile.name}
     </a>
     <nav id="nav" aria-label="主导航">
-      {projects.length > 0 && <a href="/#research">研究与项目</a>}
+      {projects.length > 0 && <a href="/#research">项目</a>}
       {lab && <a href="/#lab">实验室</a>}
       {posts.length > 0 && <a href="/#blog">笔记</a>}
       <a href="/#about">关于我</a>

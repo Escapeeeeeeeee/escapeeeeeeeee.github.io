@@ -1,6 +1,7 @@
 ---
 title: 多客户端局域网聊天系统
 shortTitle: LAN Chat
+brief: 基于 TCP 实现多人消息广播和在线会话管理，在桌面端演示消息加解密与签名验证。
 summary: 用 Java 和 TCP 实现多人实时通信。服务端维护在线会话、分发消息，桌面客户端提供消息加解密、摘要比对与签名验证。
 tags: [Java 21, Swing, TCP, Maven]
 category: 网络与桌面应用
