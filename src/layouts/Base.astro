@@ -3,13 +3,13 @@ import '../styles/global.css';
 import { profile } from '../data/profile';
 import { getPosts, getProjects } from '../lib/content';
 import Icon from '../components/Icon.astro';
-interface Props {title: string; description: string;}
-const {title, description} = Astro.props;
+interface Props {title: string; description: string; shareImage?: string;}
+const {title, description, shareImage} = Astro.props;
 const posts = await getPosts();
 const projects = await getProjects();
 const lab = projects.find(project => project.id === 'hgpa-od')?.data.demo;
 const url = new URL(Astro.url.pathname, Astro.site);
-const image = new URL('/images/reel.webp', Astro.site);
+const image = shareImage && new URL(shareImage, Astro.site);
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -23,7 +23,7 @@ const image = new URL('/images/reel.webp', Astro.site);
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={url} />
-  <meta property="og:image" content={image} />
+  {image && <meta property="og:image" content={image} />}
   <link rel="canonical" href={url} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script is:inline>

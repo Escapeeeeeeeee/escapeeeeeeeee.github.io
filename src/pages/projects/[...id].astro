@@ -15,12 +15,13 @@ const project = entry.data;
 const thesis = entry.id === 'hgpa-od';
 const { Content, headings } = await render(entry);
 ---
-<Base title={`${project.shortTitle} · ${project.title}`} description={project.summary}>
+<Base title={`${project.shortTitle} · ${project.title}`} description={project.summary}
+  shareImage={thesis ? '/images/reel.webp' : project.cover}>
   <Article title={project.title} summary={project.summary} tags={project.tags} headings={headings}
     cover={project.cover} backHref="/#research" backLabel="返回研究与项目">
     <Fragment slot="meta">
       <strong>{project.shortTitle}</strong>
-      <span>{thesis && '本科毕业设计 · '}{statuses[project.status]}{thesis && ' · 未发表'}</span>
+      <span>{thesis ? '本科毕业设计 · ' : project.category && project.category + ' · '}{statuses[project.status]}{thesis && ' · 未发表'}</span>
     </Fragment>
     <Fragment slot="actions">
       {project.demo && <a href={project.demo}>打开交互演示 <span aria-hidden="true">↗</span></a>}

@@ -21,6 +21,7 @@ const projects = defineCollection({
   schema: z.object({
     ...common,
     shortTitle: text,
+    category: text.optional(),
     summary: text,
     status: z.enum(['completed', 'developing', 'experimental', 'archived']),
     featured: z.boolean().default(false),
