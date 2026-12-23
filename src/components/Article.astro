@@ -1,0 +1,80 @@
+---
+interface Props {
+  title: string;
+  summary: string;
+  tags: string[];
+  headings: { depth: number; slug: string; text: string }[];
+  cover?: string;
+  backHref: string;
+  backLabel: string;
+}
+const { title, summary, tags, headings, cover, backHref, backLabel } = Astro.props;
+const sections = headings.filter(({ depth }) => depth === 2);
+---
+<article class="reading">
+  <a class="back" href={backHref}><span aria-hidden="true">←</span> {backLabel}</a>
+  <div class="lead">
+    <div class="meta"><slot name="meta" /></div>
+    <h1>{title}</h1>
+    <p>{summary}</p>
+    {Astro.slots.has('actions') && <div class="actions"><slot name="actions" /></div>}
+    {cover && <img src={cover} alt={`${title}封面`} />}
+  </div>
+  <div class:list={['body', { indexed: sections.length > 1 }]}>
+    {sections.length > 1 && (
+      <nav class="toc" aria-label="文章目录">
+        <strong>目录</strong>
+        <ol>{sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ol>
+      </nav>
+    )}
+    <div class="prose">
+      <slot />
+      {tags.length > 0 && <div class="tags">{tags.join('　/　')}</div>}
+      <slot name="after" />
+    </div>
+  </div>
+</article>
+
+<style>
+  .reading { width: min(1100px, 88%); margin-inline: auto; padding-block: clamp(28px,4vw,64px) 96px; color: var(--ink); overflow-wrap: anywhere; }
+  .reading :global(a) { color: inherit; text-decoration: none; }
+  .reading :global(a:hover) { color: var(--accent); }
+  .back, .meta, .tags { color: var(--muted); font-size: .89rem; line-height: 1.8; }
+  .lead { margin-block: clamp(32px,5vw,66px); padding-bottom: clamp(32px,4vw,54px); border-bottom: 1px solid var(--line); }
+  .meta, .actions, .prose :global(nav) { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 24px; }
+  .meta :global(strong) { font: 600 1rem var(--mono); letter-spacing: .06em; color: var(--accent); }
+  h1 { margin: 14px 0 18px; font-size: clamp(2rem,5vw,3.8rem); line-height: 1.2; letter-spacing: -.035em; text-wrap: balance; }
+  .lead p { max-width: 38em; font-size: clamp(1rem,1.5vw,1.2rem); line-height: 1.8; color: var(--muted); margin: 0; }
+  .lead img { display: block; width: 100%; margin-top: 32px; }
+  .actions { margin-top: 26px; font-size: .94rem; font-weight: 600; }
+  .actions:empty { display: none; }
+  .actions :global(a) { display: inline-flex; gap: 16px; padding-block: 12px; }
+  .actions :global(a:first-child) { background: var(--ink); color: var(--bg); padding-inline: 18px; border-radius: 7px; }
+  .actions :global(a:first-child:hover) { text-decoration: underline; text-underline-offset: .3em; }
+  .indexed { display: grid; grid-template-columns: minmax(184px,1fr) minmax(0,3fr); gap: 6vw; }
+  .toc { align-self: start; position: sticky; top: 110px; font-size: .9rem; line-height: 1.7; }
+  .toc ol { list-style: decimal-leading-zero; padding-left: 2em; margin-bottom: 0; }
+  .toc li { padding: 4px 0 4px 4px; color: var(--muted); }
+  .toc li::marker, .prose :global(li::marker) { color: var(--accent); font-family: var(--mono); }
+  .prose { min-width: 0; max-width: 42em; margin-inline: auto; font-size: clamp(1rem,1.22vw,1.13rem); line-height: 1.95; }
+  .prose :global(:is(h2,h3,h4)) { margin: 2em 0 .8em; line-height: 1.45; letter-spacing: -.02em; scroll-margin-top: 110px; }
+  .prose :global(h2) { font-size: clamp(1.35rem,2vw,1.85rem); text-wrap: balance; }
+  .prose > :global(:first-child) { margin-top: 0; }
+  .prose :global(p) { margin: 1em 0; }
+  .prose :global(:is(ol,ul)) { padding-left: 1.5em; }
+  .prose :global(li) { padding-left: .25em; margin-block: .8em; }
+  .prose :global(a) { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .24em; }
+  .prose :global(img) { max-width: 100%; height: auto; }
+  .prose :global(:is(pre,table)) { display: block; max-width: 100%; overflow-x: auto; font-size: .9em; }
+  .prose :global(pre) { padding: 1.2em; border-radius: 8px; }
+  .prose :global(code) { font-family: var(--mono); }
+  .prose :global(blockquote) { border-left: 2px solid var(--accent); margin-inline: 0; padding-left: 1em; color: var(--muted); }
+  .tags, .prose :global(nav) { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 24px; }
+  .prose :global(nav) { justify-content: space-between; font-size: .92rem; }
+  @media (max-width: 830px) {
+    .indexed { display: block; }
+    .toc { position: static; margin-bottom: 36px; }
+    .toc li { padding-block: 8px; }
+    .actions { column-gap: 18px; }
+  }
+</style>

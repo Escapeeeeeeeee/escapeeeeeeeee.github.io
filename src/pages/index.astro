@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, experiments, statuses } from '../data/profile';
+import { getProjects, getPosts } from '../lib/content';
+import Icon from '../components/Icon.astro';
+import Trust from '../components/Trust.astro';
+const projects = await getProjects();
+const thesis = projects.find(item=>item.id==='hgpa-od');
+const more = projects.filter(item=>item.id!=='hgpa-od');
+const posts = await getPosts();
+---
+<Base title={profile.headline} description={profile.introduction}>
+  <div class="shell">
+    <div class="intro">
+      <div class="intro-copy">
+        <div class="eyeline"><i></i>开发与研究手记</div>
+        <h1>{profile.headline}<span>。</span></h1>
+        <p>{profile.introduction}</p>
+      </div>
+      {thesis?.data.demo && <Trust />}
+    </div>
+    {projects.length>0 && <section id="research" aria-label="研究与项目">
+      {thesis && <div class="feature">
+        <a class="poster" href={'/projects/'+thesis.id+'/'} aria-label="阅读 HGPA-OD 项目说明">
+          <svg viewBox="0 0 580 354" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" fill="#832916" r=".95" />
+            </pattern></defs>
+            <circle cx="304" cy="179" r="164" fill="url(#dots)" opacity=".68"/>
+            <g fill="none" stroke="#ffe9bd" stroke-width="1">
+              <circle cx="293" cy="180" r="127"/><circle cx="293" cy="180" r="138" stroke-dasharray="2 6"/>
+              <path d="M14 310 565 53M14 46 566 304M0 180H580" opacity=".55"/>
+            </g>
+            <g fill="#fff0cd"><circle cx="98" cy="85" r="4"/><circle cx="476" cy="95" r="5"/><circle cx="496" cy="271" r="4"/></g>
+          </svg>
+          <img src="/images/reel.webp" alt="电影胶片绕过一只放映卷盘" fetchpriority="high" />
+          <span class="poster-top">HGPA-OD</span><span class="poster-index">FIG. 01</span>
+        </a>
+        <div class="feature-text">
+          <div class="eyeline">本科毕业设计 <span>/</span> {statuses[thesis.data.status]} · 未发表</div>
+          <h2><a href={'/projects/'+thesis.id+'/'}>{thesis.data.title}</a></h2>
+          <p>{thesis.data.summary}</p>
+          <ul class="tags">{thesis.data.tags.map(tag=><li>{tag}</li>)}</ul>
+          <div class="project-links">
+            {thesis.data.demo && <>
+              <a class="primary" href={thesis.data.demo}>打开交互演示 <Icon name="out" size={17}/></a>
+              <a class="secondary" href={thesis.data.demo+'#lab'}>观点实验室 <Icon name="out" size={16}/></a>
+            </>}
+            <a class="plain" href={'/projects/'+thesis.id+'/'}>研究说明 <Icon name="arrow" size={16}/></a>
+          </div>
+        </div>
+      </div>}
+      {more.map(({id,data})=> <a class="post-link" href={'/projects/'+id+'/'}><span>{statuses[data.status]}</span><b>{data.title}</b><Icon name="arrow"/></a>)}
+    </section>}
+    {thesis?.data.demo && <section class="block" id="lab">
+      <div class="section-title"><h2>交互实验室</h2><span>HGPA-OD / 教学示例</span></div>
+      <div class="lab-list">
+        {experiments.map((exp,i)=>
+          <a class="experiment" href={thesis.data.demo+'#'+exp.id}>
+            <span class="number">{String(i+1).padStart(2,'0')}</span>
+            <h3>{exp.title}</h3><p>{exp.question}</p>
+            <span class="do">{exp.action}</span><Icon name="out" size={20}/>
+          </a>
+        )}
+      </div>
+    </section>}
+    {posts.length > 0 && <section class="block" id="blog">
+      <div class="section-title"><h2>技术笔记</h2></div>
+      {posts.map(({id,data})=><a class="post-link" href={'/blog/'+id+'/'}><time>{data.date.toISOString().slice(0,10)}</time><b>{data.title}</b><Icon name="arrow"/></a>)}
+    </section>}
+    <section class="block about" id="about">
+      <div><h2>关于我</h2><span class="name">{profile.name}</span></div>
+      <div class="about-text">
+        <p>{profile.about}</p><p>{profile.learning}</p>
+        <div class="contacts">
+          <a href={profile.github}>GitHub <Icon name="out" size={16} /></a>
+          {profile.email && <a href={'mailto:'+profile.email}>电子邮件 <Icon name="out" size={16}/></a>}
+          {profile.bilibili && <a href={profile.bilibili}>Bilibili <Icon name="out" size={16}/></a>}
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,32 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Article from '../../components/Article.astro';
+import { getProjects } from '../../lib/content';
+import { statuses } from '../../data/profile';
+
+export async function getStaticPaths() {
+  return (await getProjects()).map(entry => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props { entry: CollectionEntry<'projects'> }
+const { entry } = Astro.props;
+const project = entry.data;
+const thesis = entry.id === 'hgpa-od';
+const { Content, headings } = await render(entry);
+---
+<Base title={`${project.shortTitle} · ${project.title}`} description={project.summary}>
+  <Article title={project.title} summary={project.summary} tags={project.tags} headings={headings}
+    cover={project.cover} backHref="/#research" backLabel="返回研究与项目">
+    <Fragment slot="meta">
+      <strong>{project.shortTitle}</strong>
+      <span>{thesis && '本科毕业设计 · '}{statuses[project.status]}{thesis && ' · 未发表'}</span>
+    </Fragment>
+    <Fragment slot="actions">
+      {project.demo && <a href={project.demo}>打开交互演示 <span aria-hidden="true">↗</span></a>}
+      {thesis && project.demo && <a href={project.demo+'#lab'}>进入观点动力学实验室</a>}
+      {project.code && <a href={project.code}>{thesis ? '展示仓库' : '项目源码'}</a>}
+    </Fragment>
+    <Content />
+  </Article>
+</Base>

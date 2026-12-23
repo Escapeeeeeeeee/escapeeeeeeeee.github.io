@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import { getPosts } from '../lib/content';
+import Icon from '../components/Icon.astro';
+interface Props {title: string; description: string;}
+const {title, description} = Astro.props;
+const posts = await getPosts();
+const url = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/images/reel.webp', Astro.site);
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} · {profile.name}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title + ' · ' + profile.name} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={image} />
+  <link rel="canonical" href={url} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline>
+    try {
+      const mode = localStorage.getItem("portfolio-theme");
+      if(mode==="dark" || mode==="light")document.documentElement.dataset.theme = mode;
+    } catch {}
+  </script>
+</head>
+<body id="top">
+  <a class="skiplink" href="#main">跳至正文</a>
+  <header class="shell mast">
+    <a class="brand" href="/" aria-label={profile.name + ' · 首页'}>
+      <svg width="42" height="28" viewBox="0 0 42 28" aria-hidden="true"><path fill="var(--orange)" d="M0 26 13 2h8L8 26zm12 0L25 2h8L20 26z"/><circle cx="32" cy="21" r="5" fill="currentColor"/></svg>
+      {profile.name}
+    </a>
+    <nav id="nav" aria-label="主导航">
+      <a href="/#research">研究与项目</a>
+      <a href="/#lab">实验室</a>
+      {posts.length > 0 && <a href="/#blog">笔记</a>}
+      <a href="/#about">关于我</a>
+      <a class="git" href={profile.github}>GitHub <Icon name="out" size={15} /></a>
+    </nav>
+    <div class="tools">
+      <button type="button" id="theme" aria-label="深色模式" aria-pressed="false">
+        <span class="day"><Icon name="moon" size={20}/></span>
+        <span class="night"><Icon name="sun" size={20}/></span>
+      </button>
+      <button type="button" id="nav-button" aria-expanded="false" aria-label="展开导航" aria-controls="nav">
+        <span class="closed"><Icon name="menu" size={22}/></span><span class="opened"><Icon name="close" size={22}/></span>
+      </button>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="shell foot">
+    <span>© {new Date().getFullYear()} {profile.name}</span>
+    <a href="#top">回到顶部 <Icon name="up" size={15}/></a>
+  </footer>
+  <script>
+    const theme = document.querySelector<HTMLButtonElement>('#theme')!;
+    const doc = document.documentElement;
+    theme.setAttribute('aria-pressed', String(doc.dataset.theme === 'dark'));
+    theme.onclick = () => {
+      const dark = doc.dataset.theme !== 'dark';
+      doc.dataset.theme = dark ? 'dark' : 'light';
+      theme.setAttribute('aria-pressed', String(dark));
+      try {localStorage.setItem('portfolio-theme',doc.dataset.theme)}catch {}
+    };
+    const menu = document.querySelector<HTMLButtonElement>('#nav-button')!;
+    const nav = document.querySelector<HTMLElement>('#nav')!;
+    function setMenu(open: boolean) {
+      nav.classList.toggle('open',open);
+      menu.setAttribute('aria-expanded',String(open));
+      menu.setAttribute('aria-label', open ? '收起导航' : '展开导航');
+    }
+    menu.onclick = () => setMenu(!nav.classList.contains('open'));
+    document.addEventListener('click', event => { if (!menu.contains(event.target as Node)) setMenu(false) });
+    document.addEventListener('keydown', event => {
+      if(event.key === 'Escape' && nav.classList.contains('open')) {setMenu(false); menu.focus()}
+    });
+  </script>
+</body>
+</html>

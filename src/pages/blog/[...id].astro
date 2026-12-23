@@ -1,0 +1,41 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Article from '../../components/Article.astro';
+import { getPosts } from '../../lib/content';
+
+interface Link { id: string; title: string }
+interface Props { entry: CollectionEntry<'blog'>; previous?: Link; next?: Link }
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const link = (entry?: CollectionEntry<'blog'>) => entry && ({ id: entry.id, title: entry.data.title });
+  return posts.map((entry, i) => ({
+    params: { id: entry.id },
+    props: { entry, previous: link(posts[i + 1]), next: link(posts[i - 1]) },
+  }));
+}
+
+const { entry, previous, next } = Astro.props;
+const { title, description, tags, date, updated } = entry.data;
+const { Content, headings } = await render(entry);
+const format = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'long', timeZone: 'Asia/Shanghai' });
+---
+<Base title={title} description={description}>
+  <Article title={title} summary={description} tags={tags} headings={headings}
+    backHref="/#blog" backLabel="返回技术笔记">
+    <Fragment slot="meta">
+      <time datetime={date.toISOString()}>发布于 {format.format(date)}</time>
+      {updated && <time datetime={updated.toISOString()}>更新于 {format.format(updated)}</time>}
+    </Fragment>
+    <Content />
+    <Fragment slot="after">
+      {(previous || next) && (
+        <nav aria-label="相邻文章">
+          {previous && <a href={`/blog/${previous.id}/`}>上一篇 · {previous.title}</a>}
+          {next && <a href={`/blog/${next.id}/`}>下一篇 · {next.title}</a>}
+        </nav>
+      )}
+    </Fragment>
+  </Article>
+</Base>
