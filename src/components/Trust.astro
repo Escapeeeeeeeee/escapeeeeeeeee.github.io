@@ -1,5 +1,7 @@
 ---
 /* Fixed example matches the initial values of the HGPA-OD teaching lab. */
+interface Props {demo: string}
+const {demo} = Astro.props;
 const rings = Array.from({ length: 54 }, (_, i) => i);
 const lines = Array.from({length: 14}, (_,i) => i);
 ---
@@ -41,7 +43,7 @@ const lines = Array.from({length: 14}, (_,i) => i);
   <figcaption>
     <label><input type="checkbox" checked id="contact-record" /> <span class="toggle"></span>有互动记录</label>
     <span class="status" aria-live="polite">允许建边</span>
-    <a href="/hgpa-od/#lab" aria-label="查看完整的有界信任实验">有界信任示例 ↗</a>
+    <a href={demo+'#lab'} aria-label="查看完整的有界信任实验">有界信任示例 ↗</a>
   </figcaption>
   <p class="rule">观点相似度 0.77 · 信任阈值 0.60</p>
 </figure>

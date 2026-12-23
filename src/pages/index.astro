@@ -17,7 +17,7 @@ const posts = await getPosts();
         <h1>{profile.headline}<span>。</span></h1>
         <p>{profile.introduction}</p>
       </div>
-      {thesis?.data.demo && <Trust />}
+      {thesis?.data.demo && <Trust demo={thesis.data.demo} />}
     </div>
     {projects.length>0 && <section id="research" aria-label="研究与项目">
       {thesis && <div class="feature">

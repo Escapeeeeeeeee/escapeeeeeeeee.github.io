@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getProjects } from '../lib/content';
+const demo = (await getProjects()).find(project => project.id === 'hgpa-od')?.data.demo;
 ---
 <Base title="未找到页面" description="请从首页或实验室重新进入。">
   <div class="shell missing">
     <p>404</p>
     <h1>没有找到这个页面</h1>
     <a href="/">返回首页 →</a>
-    <a href="/hgpa-od/#lab">进入观点动力学实验室 →</a>
+    {demo && <a href={demo+'#lab'}>进入观点动力学实验室 →</a>}
   </div>
 </Base>
 <style>
