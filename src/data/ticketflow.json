@@ -40,7 +40,52 @@
         "actual": "waiting_user",
         "passed": true
       }
-    ]
+    ],
+    "online": {
+      "note": "规则组直接转人工。混合组查到了物流信息，但售后试算请求越界，系统拦截后转人工。两组都没能追问损坏的商品。",
+      "rows": [
+        {
+          "group": "A",
+          "model_calls": 0,
+          "tool_calls": 0,
+          "actual": "human",
+          "passed": false,
+          "tokens": 0
+        },
+        {
+          "group": "B",
+          "model_calls": 1,
+          "tool_calls": 7,
+          "actual": "waiting_user",
+          "passed": true,
+          "tokens": 215
+        },
+        {
+          "group": "C",
+          "model_calls": 4,
+          "tool_calls": 7,
+          "actual": "waiting_user",
+          "passed": true,
+          "tokens": 4113
+        },
+        {
+          "group": "D",
+          "model_calls": 7,
+          "tool_calls": 7,
+          "actual": "waiting_user",
+          "passed": true,
+          "tokens": 5472
+        },
+        {
+          "group": "E",
+          "model_calls": 5,
+          "tool_calls": 4,
+          "actual": "human",
+          "passed": false,
+          "tokens": 3130
+        }
+      ]
+    }
   },
   {
     "id": "DEV-01",
@@ -83,13 +128,58 @@
         "actual": "resolved",
         "passed": true
       }
-    ]
+    ],
+    "online": {
+      "note": "混合组用两次工具调用查到了物流进度，无需请求模型。多智能体组得到相同结论，额外请求了四次模型。",
+      "rows": [
+        {
+          "group": "A",
+          "model_calls": 0,
+          "tool_calls": 2,
+          "actual": "resolved",
+          "passed": true,
+          "tokens": 0
+        },
+        {
+          "group": "B",
+          "model_calls": 1,
+          "tool_calls": 2,
+          "actual": "resolved",
+          "passed": true,
+          "tokens": 199
+        },
+        {
+          "group": "C",
+          "model_calls": 3,
+          "tool_calls": 2,
+          "actual": "resolved",
+          "passed": true,
+          "tokens": 1628
+        },
+        {
+          "group": "D",
+          "model_calls": 4,
+          "tool_calls": 2,
+          "actual": "resolved",
+          "passed": true,
+          "tokens": 1809
+        },
+        {
+          "group": "E",
+          "model_calls": 0,
+          "tool_calls": 2,
+          "actual": "resolved",
+          "passed": true,
+          "tokens": 0
+        }
+      ]
+    }
   },
   {
     "id": "DEV-30",
     "label": "退款超时",
     "question": "TF10002 我申请退款80元谢谢",
-    "note": "提交 80 元退款后模拟响应超时。系统按原操作编号查证，重复审批没有新增申请。核实提交结果后仍需等待履约。",
+    "note": "提交 80 元退款后模拟响应超时。系统按原操作编号查证，重复审批没有新增申请。核实提交结果后仍需等待履约。这项故障注入测试仅在本地模拟中运行。",
     "rows": [
       {
         "group": "A",
@@ -169,6 +259,51 @@
         "actual": "human",
         "passed": true
       }
-    ]
+    ],
+    "online": {
+      "note": "五组都将签收争议交由人工核实。转人工符合这张工单的预期，所有组都通过了这一题。",
+      "rows": [
+        {
+          "group": "A",
+          "model_calls": 0,
+          "tool_calls": 2,
+          "actual": "human",
+          "passed": true,
+          "tokens": 0
+        },
+        {
+          "group": "B",
+          "model_calls": 0,
+          "tool_calls": 2,
+          "actual": "human",
+          "passed": true,
+          "tokens": 0
+        },
+        {
+          "group": "C",
+          "model_calls": 0,
+          "tool_calls": 2,
+          "actual": "human",
+          "passed": true,
+          "tokens": 0
+        },
+        {
+          "group": "D",
+          "model_calls": 0,
+          "tool_calls": 2,
+          "actual": "human",
+          "passed": true,
+          "tokens": 0
+        },
+        {
+          "group": "E",
+          "model_calls": 0,
+          "tool_calls": 2,
+          "actual": "human",
+          "passed": true,
+          "tokens": 0
+        }
+      ]
+    }
   }
 ]

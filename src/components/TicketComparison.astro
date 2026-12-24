@@ -18,18 +18,30 @@ const outcomes: Record<string,string> = {
     {cases.map((item,i) =>
       <div class="sample" id={'case-'+item.id} hidden={i!==0}>
         <div class="sample-title"><small>{item.id}</small>{item.question}</div>
-        <table aria-label={item.label+'策略对照'}>
-          <thead><tr><th scope="col">策略</th><th scope="col">模型调用</th><th scope="col">工具调用</th><th scope="col">最终状态</th></tr></thead>
-          <tbody>{item.rows.map(row =>
-            <tr class:list={{hybrid:row.group==='E'}}>
-              <th scope="row"><span>{row.group}</span>{strategies[row.group]}</th>
-              <td>{row.model_calls}</td><td>{row.tool_calls}</td><td>{outcomes[row.actual]}{!row.passed && <sup aria-label="未通过">*</sup>}</td>
-            </tr>)}</tbody>
-        </table>
-        <p class="note">{item.rows.some(row=>!row.passed) && '* '}{item.note}</p>
+        {item.online && <div class="modes" role="radiogroup" aria-label="选择评测记录">
+          <label><input type="radio" name={item.id} value="offline" checked />本地模拟</label>
+          <label><input type="radio" name={item.id} value="online" />DeepSeek V4 Pro · tf-9</label>
+        </div>}
+        {[item, item.online].map(result => result &&
+          <div class={result === item ? 'offline' : 'online'}>
+            <table aria-label={item.label+(result === item ? '本地模拟' : '模型实测')+'策略对照'}>
+              <thead><tr>
+                <th scope="col">策略</th><th scope="col">模型调用</th><th scope="col">工具调用</th>
+                {result !== item && <th scope="col">Token</th>}<th scope="col">最终状态</th>
+              </tr></thead>
+              <tbody>{result.rows.map(row =>
+                <tr class:list={{hybrid:row.group==='E'}}>
+                  <th scope="row"><span>{row.group}</span>{strategies[row.group]}</th>
+                  <td>{row.model_calls}</td><td>{row.tool_calls}</td>
+                  {'tokens' in row && <td>{row.tokens.toLocaleString('zh-CN')}</td>}
+                  <td>{outcomes[row.actual]}{!row.passed && <sup aria-label="未通过">*</sup>}</td>
+                </tr>)}</tbody>
+            </table>
+            <p class="note">{result.rows.some(row=>!row.passed) && '* 未通过预期流程。'}{result.note}</p>
+          </div>)}
       </div>)}
   </div>
-  <div class="source">数据来自本地模拟评测记录。切换工单只读取已保存的结果。</div>
+  <div class="source">仅展示已保存的合成工单记录。切换工单和评测方式不会请求模型。</div>
 </section>
 <script>
   const controls=document.querySelector<HTMLElement>('.comparison .choices');
@@ -56,6 +68,11 @@ const outcomes: Record<string,string> = {
   .choices button[aria-pressed=true] { color:var(--bg); background:var(--ink); border-color:var(--ink) }
   .sample-title { font-weight:600; line-height:1.6; margin:22px 0 12px }
   .sample-title small { margin-right:12px; font:600 .81rem var(--mono); color:var(--accent) }
+  .modes { display:flex; flex-wrap:wrap; gap:4px 16px; margin-bottom:8px; font-size:.86rem }
+  .modes label { display:flex; align-items:center; gap:6px; min-height:36px; cursor:pointer }
+  .modes input { margin:0; accent-color:var(--accent) }
+  .sample:has(input[value="online"]:checked) .offline,
+  .sample:has(input[value="offline"]:checked) .online { display:none }
   .comparison .sample table { display:table; width:100%; font-variant-numeric:tabular-nums }
   .sample table :is(th,td) { min-width:0; padding:10px 3px; font-size:.875rem; text-align:right; font-weight:400 }
   .sample table tbody th { border-bottom-color:var(--line) }

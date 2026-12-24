@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Escapeeeeeeeee',
   headline: 'AI 应用、智能体与机器学习',
-  description: 'Escapeeeeeeeee 的个人技术作品集，收录 TicketFlow 电商售后工单系统、专利检索与智能分析 Agent、跨平台电影口碑预测、中文社交文本谣言识别和局域网加密通信系统。',
+  description: 'Escapeeeeeeeee 的个人技术作品集，收录基于混合智能体架构的电商售后工单处理系统、专利检索与智能分析 Agent、跨平台电影口碑预测、中文社交文本谣言识别和局域网加密通信系统。',
   motto: 'Stay curious. Think independently. Build what matters.',
   about: [
     '你好，我是 Escapeeeeeeeee，南京航空航天大学信息管理与信息系统专业 2026 届本科毕业生。我喜欢从现实问题出发，把一个模糊的想法逐渐做成能运行的系统，再用实验、数据和使用反馈检验自己的判断。',
