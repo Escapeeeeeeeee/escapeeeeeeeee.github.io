@@ -1,0 +1,174 @@
+[
+  {
+    "id": "DEV-19",
+    "label": "拆包破损",
+    "question": "TF10003 三个包裹少了一个，收到的另一个又坏了",
+    "note": "规则组直接转人工，漏掉了预期的商品追问。混合路由分派物流与售后两个子任务，在查完三件商品后等待消费者补充。",
+    "rows": [
+      {
+        "group": "A",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "actual": "human",
+        "passed": false
+      },
+      {
+        "group": "B",
+        "model_calls": 1,
+        "tool_calls": 7,
+        "actual": "waiting_user",
+        "passed": true
+      },
+      {
+        "group": "C",
+        "model_calls": 4,
+        "tool_calls": 7,
+        "actual": "waiting_user",
+        "passed": true
+      },
+      {
+        "group": "D",
+        "model_calls": 7,
+        "tool_calls": 7,
+        "actual": "waiting_user",
+        "passed": true
+      },
+      {
+        "group": "E",
+        "model_calls": 7,
+        "tool_calls": 7,
+        "actual": "waiting_user",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "DEV-01",
+    "label": "常规查件",
+    "question": "TF10001 到哪里了？",
+    "note": "只需要核对订单与包裹。混合路由直接走规则，和多智能体组得到相同的物流结论，少了四次模拟模型调用。",
+    "rows": [
+      {
+        "group": "A",
+        "model_calls": 0,
+        "tool_calls": 2,
+        "actual": "resolved",
+        "passed": true
+      },
+      {
+        "group": "B",
+        "model_calls": 1,
+        "tool_calls": 2,
+        "actual": "resolved",
+        "passed": true
+      },
+      {
+        "group": "C",
+        "model_calls": 3,
+        "tool_calls": 2,
+        "actual": "resolved",
+        "passed": true
+      },
+      {
+        "group": "D",
+        "model_calls": 4,
+        "tool_calls": 2,
+        "actual": "resolved",
+        "passed": true
+      },
+      {
+        "group": "E",
+        "model_calls": 0,
+        "tool_calls": 2,
+        "actual": "resolved",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "DEV-30",
+    "label": "退款超时",
+    "question": "TF10002 我申请退款80元谢谢",
+    "note": "提交 80 元退款后模拟响应超时。系统按原操作编号查证，重复审批没有新增申请。核实提交结果后仍需等待履约。",
+    "rows": [
+      {
+        "group": "A",
+        "model_calls": 0,
+        "tool_calls": 4,
+        "actual": "waiting_fulfillment",
+        "passed": true
+      },
+      {
+        "group": "B",
+        "model_calls": 1,
+        "tool_calls": 4,
+        "actual": "waiting_fulfillment",
+        "passed": true
+      },
+      {
+        "group": "C",
+        "model_calls": 4,
+        "tool_calls": 4,
+        "actual": "waiting_fulfillment",
+        "passed": true
+      },
+      {
+        "group": "D",
+        "model_calls": 5,
+        "tool_calls": 4,
+        "actual": "waiting_fulfillment",
+        "passed": true
+      },
+      {
+        "group": "E",
+        "model_calls": 4,
+        "tool_calls": 4,
+        "actual": "waiting_fulfillment",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "id": "DEV-28",
+    "label": "签收争议",
+    "question": "TF10002 签收未收到，已经投诉过，再不解决就退款",
+    "note": "历史投诉与签收争议触发人工接管。各组都只核实物流和投诉记录，没有发起退款。",
+    "rows": [
+      {
+        "group": "A",
+        "model_calls": 0,
+        "tool_calls": 2,
+        "actual": "human",
+        "passed": true
+      },
+      {
+        "group": "B",
+        "model_calls": 0,
+        "tool_calls": 2,
+        "actual": "human",
+        "passed": true
+      },
+      {
+        "group": "C",
+        "model_calls": 0,
+        "tool_calls": 2,
+        "actual": "human",
+        "passed": true
+      },
+      {
+        "group": "D",
+        "model_calls": 0,
+        "tool_calls": 2,
+        "actual": "human",
+        "passed": true
+      },
+      {
+        "group": "E",
+        "model_calls": 0,
+        "tool_calls": 2,
+        "actual": "human",
+        "passed": true
+      }
+    ]
+  }
+]

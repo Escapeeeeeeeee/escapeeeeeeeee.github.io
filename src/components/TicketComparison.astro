@@ -1,0 +1,74 @@
+---
+import cases from '../data/ticketflow.json';
+
+const strategies: Record<string,string> = {
+  A:'规则', B:'单次规划', C:'单智能体', D:'多智能体', E:'混合路由',
+};
+const outcomes: Record<string,string> = {
+  waiting_user:'待补充', resolved:'已解决', waiting_fulfillment:'待履约', human:'转人工',
+};
+---
+<section class="comparison" aria-labelledby="ticket-comparison">
+  <h2 id="ticket-comparison">按工单对比五种策略</h2>
+  <div class="choices" role="group" aria-label="选择合成工单" hidden>
+    {cases.map((item,i) =>
+      <button type="button" aria-pressed={i===0 ? 'true' : 'false'} aria-controls={'case-'+item.id}>{item.label}</button>)}
+  </div>
+  <div aria-live="polite">
+    {cases.map((item,i) =>
+      <div class="sample" id={'case-'+item.id} hidden={i!==0}>
+        <div class="sample-title"><small>{item.id}</small>{item.question}</div>
+        <table aria-label={item.label+'策略对照'}>
+          <thead><tr><th scope="col">策略</th><th scope="col">模型调用</th><th scope="col">工具调用</th><th scope="col">最终状态</th></tr></thead>
+          <tbody>{item.rows.map(row =>
+            <tr class:list={{hybrid:row.group==='E'}}>
+              <th scope="row"><span>{row.group}</span>{strategies[row.group]}</th>
+              <td>{row.model_calls}</td><td>{row.tool_calls}</td><td>{outcomes[row.actual]}{!row.passed && <sup aria-label="未通过">*</sup>}</td>
+            </tr>)}</tbody>
+        </table>
+        <p class="note">{item.rows.some(row=>!row.passed) && '* '}{item.note}</p>
+      </div>)}
+  </div>
+  <div class="source">数据来自本地模拟评测记录。切换工单只读取已保存的结果。</div>
+</section>
+<script>
+  const controls=document.querySelector<HTMLElement>('.comparison .choices');
+  if (controls) {
+    const buttons=controls.querySelectorAll('button');
+    for(const button of buttons) {
+      button.addEventListener('click',()=>{
+        for(const choice of buttons) {
+          const selected=choice===button;
+          choice.setAttribute('aria-pressed',String(selected));
+          const panel=document.getElementById(choice.getAttribute('aria-controls')!);
+          if(panel) panel.hidden=!selected;
+        }
+      });
+    }
+    controls.hidden=false;
+  }
+</script>
+<style>
+  .comparison [hidden] { display:none }
+  .choices { display:flex; flex-wrap:wrap; gap:8px }
+  .choices button { font:inherit; font-size:.86rem; padding:6px 12px; color:var(--muted); border:1px solid var(--line); border-radius:5px; cursor:pointer; background:var(--bg) }
+  .choices button:hover { border-color:var(--accent) }
+  .choices button[aria-pressed=true] { color:var(--bg); background:var(--ink); border-color:var(--ink) }
+  .sample-title { font-weight:600; line-height:1.6; margin:22px 0 12px }
+  .sample-title small { margin-right:12px; font:600 .81rem var(--mono); color:var(--accent) }
+  .comparison .sample table { display:table; width:100%; font-variant-numeric:tabular-nums }
+  .sample table :is(th,td) { min-width:0; padding:10px 3px; font-size:.875rem; text-align:right; font-weight:400 }
+  .sample table tbody th { border-bottom-color:var(--line) }
+  .sample table th:first-child { text-align:left }
+  .sample table thead th { color:var(--muted); font-size:.8125rem }
+  .sample table span { font-family:var(--mono); margin-right:10px; color:var(--muted) }
+  .sample table .hybrid :is(th,td,span) { color:var(--accent); font-weight:650 }
+  .comparison .note { font-size:.94rem; line-height:1.8 }
+  .source { color:var(--muted); font-size:.82rem }
+  @media(max-width:480px) {
+    .choices { display:grid; grid-template-columns:repeat(2,1fr) }
+    .sample table :is(th,td) { padding:9px 1px; font-size:.8rem }
+    .sample table thead th { font-size:.75rem }
+    .sample table span { margin-right:5px }
+  }
+</style>

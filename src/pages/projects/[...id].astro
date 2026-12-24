@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Article from '../../components/Article.astro';
 import Trust from '../../components/Trust.astro';
+import TicketComparison from '../../components/TicketComparison.astro';
 import { getProjects } from '../../lib/content';
 import { statuses } from '../../data/profile';
 
@@ -14,18 +15,22 @@ interface Props { entry: CollectionEntry<'projects'> }
 const { entry } = Astro.props;
 const project = entry.data;
 const thesis = entry.id === 'hgpa-od';
+const ticketflow = entry.id === 'ticketflow-agent';
 const { Content, headings } = await render(entry);
+const toc = ticketflow
+  ? [...headings, { depth: 2, slug: 'ticket-comparison', text: '按工单对比五种策略' }]
+  : headings;
 ---
 <Base title={`${project.shortTitle} · ${project.title}`} description={project.summary}
   shareImage={project.cover}>
-  <Article title={project.title} summary={project.summary} tags={project.tags} headings={headings}
+  <Article title={project.title} summary={project.summary} tags={project.tags} headings={toc}
     cover={project.cover} backHref="/#research" backLabel="返回研究与项目">
     <Fragment slot="subtitle">
       {project.fullName && <div lang="en" style="color:var(--muted);margin:-5px 0 18px;font-weight:500">{project.shortTitle} · {project.fullName}</div>}
     </Fragment>
     <Fragment slot="meta">
       <strong>{project.shortTitle}</strong>
-      <span>{thesis ? '独立研究 · 本科毕业设计 · ' : '独立开发 · '}{statuses[project.status]}{thesis && ' · 未发表'}</span>
+      <span>{project.projectLabel ?? (thesis ? '独立研究 · 本科毕业设计' : '独立开发')} · {statuses[project.status]}{thesis && ' · 未发表'}</span>
     </Fragment>
     <Fragment slot="actions">
       {project.demo && <a href={project.demo}>打开交互演示 <span aria-hidden="true">↗</span></a>}
@@ -33,6 +38,7 @@ const { Content, headings } = await render(entry);
       {project.code && <a href={project.code}>{thesis ? '展示仓库' : '项目源码'}</a>}
     </Fragment>
     <Content />
+    {ticketflow && <TicketComparison slot="after" />}
     {thesis && project.demo && <div slot="after" class="example">
       <h2>有界信任的简化示例</h2>
       <p>切换「有互动记录」，观察在相同的观点相似度下，两个节点之间是否允许建边。数值为虚构示例。</p>

@@ -1,11 +1,12 @@
 # Escapeeeeeeeee · AI 应用、智能体与机器学习
 
-[个人技术作品集](https://escapeeeeeeeee.github.io/)，使用 Astro、TypeScript 和 Markdown 生成静态页面。我独立完成的四个项目涵盖专利检索、图学习、中文自然语言处理和多客户端网络通信。
+[个人技术作品集](https://escapeeeeeeeee.github.io/)，使用 Astro、TypeScript 和 Markdown 生成静态页面。五个项目涵盖售后工单处理、专利检索、图学习、中文自然语言处理和多客户端网络通信。
 
 ## 浏览项目
 
 | 作品 | 核心内容 | 公开材料 |
 | --- | --- | --- |
+| [TicketFlow Agent](https://escapeeeeeeeee.github.io/projects/ticketflow-agent/) | 按工单路由物流、售后与投诉调查，结合人工审批和并发额度控制 | [源码与策略评测](https://github.com/Escapeeeeeeeee/ticketflow-agent) |
 | [PatentMind 专利检索与智能分析 Agent](https://escapeeeeeeeee.github.io/projects/patentmind-agent/) | Agent 任务路由、工具调用、权利要求比对与引文核验 | [源码与运行说明](https://github.com/Escapeeeeeeeee/patentmind-agent) |
 | [HGPA-OD 电影口碑预测](https://escapeeeeeeeee.github.io/projects/hgpa-od/) | 观点动力学、异质图消息传递与路径注意力，五折交叉验证中 MAE 较最优基准降低 28.69% | [可视化](https://escapeeeeeeeee.github.io/hgpa-od/) · [展示仓库](https://github.com/Escapeeeeeeeee/hgpa-od) |
 | [中文谣言识别](https://escapeeeeeeeee.github.io/projects/bert-lstm-rumor-detection/) | BERT、BiLSTM 与注意力池化，复核原始混淆矩阵及跨集合重复文本 | [源码与离线测试](https://github.com/Escapeeeeeeeee/bert-lstm-rumor-detection) |
@@ -37,6 +38,7 @@ npm.cmd run dev
 | 列表与排序 | `src/lib/content.ts` |
 | 首页、项目详情、笔记路由 | `src/pages/` |
 | 通用导航、主题与分享信息 | `src/layouts/Base.astro` |
+| TicketFlow 四张合成工单的五组策略结果 | `src/data/ticketflow.json`、`src/components/TicketComparison.astro` |
 | 研究详情页的有界信任示例 | `src/components/Trust.astro` |
 | 纯色首页与可切换摘要的列表 | `src/pages/index.astro` |
 | 阅读布局、目录 | `src/components/Article.astro` |

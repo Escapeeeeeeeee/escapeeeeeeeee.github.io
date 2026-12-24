@@ -8,7 +8,7 @@ tags: [Python, LLM, Tool Calling, RAG, SQLite FTS5]
 status: developing
 published: true
 featured: true
-order: 1
+order: 2
 code: https://github.com/Escapeeeeeeeee/patentmind-agent
 ---
 

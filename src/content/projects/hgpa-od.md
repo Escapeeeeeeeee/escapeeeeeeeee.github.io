@@ -8,7 +8,7 @@ tags: [观点动力学, 异质图神经网络, 路径注意力]
 status: completed
 published: true
 featured: true
-order: 2
+order: 3
 demo: /hgpa-od/
 code: https://github.com/Escapeeeeeeeee/hgpa-od
 ---

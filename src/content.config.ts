@@ -23,6 +23,7 @@ const projects = defineCollection({
     shortTitle: text,
     fullName: text.optional(),
     category: text.optional(),
+    projectLabel: text.optional(),
     summary: text,
     brief: text.optional(),
     status: z.enum(['completed', 'developing', 'experimental', 'archived']),
